@@ -63,6 +63,18 @@
   @media (max-width:760px){.steps{grid-template-columns:1fr}}
   .steps .card{background:rgba(168,85,247,0.07);border-color:rgba(168,85,247,0.2)}
   .steps .num{font-size:13px;font-weight:800;color:#d2a8ff;margin-bottom:6px}
+  .together{margin:56px 0 0;padding:28px;border-radius:20px;background:linear-gradient(135deg,rgba(127,227,165,0.08),rgba(168,85,247,0.08));border:1px solid rgba(127,227,165,0.25)}
+  .together-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+  .together-head h2{margin:0;font-size:24px;font-weight:800}
+  .pair{font-size:20px}
+  .together p{margin:0 0 18px;font-size:15px;line-height:1.65;color:#b7bccc;max-width:760px}
+  .together p a{color:#7fe3a5}
+  .together-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+  @media (max-width:640px){.together-cols{grid-template-columns:1fr}}
+  .together-cols>div{background:rgba(10,11,16,0.45);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:18px 20px}
+  .together h3{margin:0 0 8px;font-size:15px;font-weight:700;color:#7fe3a5}
+  .together ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.75;color:#aab0c2}
+  .together .note{margin:10px 0 0;font-size:13px;color:#7d8397}
   .pricing{padding:30px;display:flex;gap:28px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:40px 0 70px}
   .pricing h3{margin:0 0 10px;font-size:20px}
   .pricing p{margin:0;font-size:14.5px;line-height:1.65;color:#9aa1b4}
@@ -120,9 +132,39 @@
     <div class="card"><h3><span>📻</span>World radio</h3><p>Free radio stations from around the world. Pick a country, search and keep your favourites.</p></div>
     <div class="card"><h3><span>⛅</span>Weather</h3><p>Local weather at a glance, with storm and severe-weather warnings when they're issued.</p></div>
     <div class="card"><h3><span>⚽</span>Live scores</h3><p>Follow your national teams: kick-off, goals and the final score pop up as they happen.</p></div>
-    <div class="card"><h3><span>🔋</span>CoreWatt integration</h3><p>If you use <a href="corewatt.html" style="color:#d2a8ff">CoreWatt</a>, the notch shows battery time, power draw and the app using the most energy, and switches Low Power Mode.</p></div>
+    <div class="card"><h3><span>🔋</span>Works with CoreWatt</h3><p>With <a href="corewatt.html" style="color:#d2a8ff">CoreWatt</a> installed, its battery details and alerts appear in the notch, and you can switch Low Power Mode and the charge limit from there.</p></div>
     <div class="card"><h3><span>🌍</span>13 languages</h3><p>English, Serbian, Croatian, German, French, Spanish, Italian, Portuguese, Japanese, Chinese, Korean, Russian and Ukrainian.</p></div>
     <div class="card"><h3><span>🤫</span>Quiet by design</h3><p>Stays out of the way while a full-screen app is in front. No account and no tracking.</p></div>
+  </div>
+
+  <div class="together">
+    <div class="together-head">
+      <span class="pair">🔋 + ✨</span>
+      <h2>Better together with CoreWatt</h2>
+    </div>
+    <p>LumaNotch works hand in hand with <a href="corewatt.html">CoreWatt</a>, the battery app for Mac. If you have CoreWatt, the notch gets its battery information and notifications, and you can control some basic CoreWatt functions without opening it.</p>
+    <div class="together-cols">
+      <div>
+        <h3>In the notch</h3>
+        <ul>
+          <li>Time on battery, counted like CoreWatt (awake time)</li>
+          <li>Time left until empty or full</li>
+          <li>Power draw right now</li>
+          <li>The app using the most energy</li>
+          <li>CoreWatt's battery alerts</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Control from the notch</h3>
+        <ul>
+          <li>Low Power Mode on or off</li>
+          <li>Charge limit on or off</li>
+          <li>Charge limit percentage</li>
+        </ul>
+        <p class="note">The charge limit needs CoreWatt Pro on an Apple Silicon Mac.</p>
+      </div>
+    </div>
+    <a class="btn btn-ghost" href="corewatt.html">See CoreWatt →</a>
   </div>
 
   <h2 class="section">Install</h2>
