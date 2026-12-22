@@ -87,14 +87,16 @@
   .cta{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
   .lum .cta{color:#a5a9fb}
   .cw .cta{color:#7fe3a5}
-  .fb{max-width:640px;margin:0 auto 70px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.09);border-radius:22px;padding:34px 30px;scroll-margin-top:20px}
-  .fb h2{margin:0 0 8px;font-size:24px;font-weight:800}
-  .fb p{margin:0 0 20px;font-size:14.5px;line-height:1.6;color:#9aa1b4}
-  .fb .note{margin:16px 0 0;font-size:12.5px;color:#7d8499}
-  .fb .note a{text-decoration:underline}
-  .fb-btn{font:inherit;font-size:14px;font-weight:600;color:#0a0b10;background:#e7e9f0;border:0;border-radius:12px;padding:12px 20px;cursor:pointer}
+  .fb{max-width:640px;margin:0 auto;background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:10px 10px 10px 18px;scroll-margin-top:20px}
+  .fb-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .fb-row span{font-size:14.5px;line-height:1.4;color:#c8cbe0}
+  .fb-row strong{color:#fff}
+  .fb-btn{flex:none;font:inherit;font-size:14px;font-weight:600;color:#0a0b10;background:#e7e9f0;border:0;border-radius:10px;padding:10px 16px;cursor:pointer}
   .fb-btn:hover{background:#fff}
-  .fb iframe{display:block;width:100%;border:0}
+  .fb-form{padding:14px 8px 6px 0}
+  .fb-form iframe{display:block;width:100%;border:0}
+  .fb-form p{margin:12px 0 0;font-size:12.5px;color:#8a91a6}
+  .fb-form p a{text-decoration:underline}
   footer{border-top:1px solid rgba(255,255,255,0.08);padding:28px 0 40px;font-size:13px;color:#6a7086;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   footer a{color:#9aa1b4}
 </style>
@@ -116,6 +118,16 @@
     <h1>Small Mac utilities,<br>made to be used daily.</h1>
     <p class="sub">LumaDock replaces the built-in Mac Dock with a better one, with folders, widgets and window previews. CoreWatt is a menu bar app that tells you the truth about your battery. And, as an early demo, there is a hub that makes your MacBook notch useful. Pick one below to see what it does, how it looks, and why people use it.</p>
   </div>
+
+  <section class="fb" id="feedback" aria-label="Feedback">
+    <div class="fb-row">
+      <span><strong>Using one of my apps?</strong> Tell me what you think.</span>
+      <button class="fb-btn" type="button" id="fb-open" aria-expanded="false" aria-controls="fb-form">Rate it ★</button>
+    </div>
+    <div class="fb-form" id="fb-form" hidden>
+      <p>Form by Tally. See the <a href="privacy.html">Privacy Policy</a>.</p>
+    </div>
+  </section>
 
   <div class="picker">Choose an app</div>
   <div class="cards">
@@ -142,14 +154,6 @@
     </a>
   </div>
 
-  <section class="fb" id="feedback">
-    <h2>What do you think?</h2>
-    <p>Using LumaDock, CoreWatt or LumaNotch? Rate the app and tell me what you like or what is missing. It takes less than a minute.</p>
-    <button class="fb-btn" type="button" id="fb-open">Leave feedback</button>
-    <div id="fb-form" hidden></div>
-    <p class="note">The form is provided by Tally and loads only when you click. See the <a href="privacy.html">Privacy Policy</a>.</p>
-  </section>
-
   <footer>
     <div>© 2026 Dejan Njegić. Built in Ireland.<span id="visits" hidden style="color:#9aa1b4"></span></div>
     <div style="display:flex;gap:18px;flex-wrap:wrap">
@@ -165,14 +169,16 @@
 </div>
 <script>
 document.getElementById('fb-open').addEventListener('click', function () {
+  var box = document.getElementById('fb-form');
+  box.hidden = !box.hidden;
+  this.textContent = box.hidden ? 'Rate it ★' : 'Close';
+  this.setAttribute('aria-expanded', String(!box.hidden));
+  if (box.querySelector('iframe')) return;
   var f = document.createElement('iframe');
   f.title = 'Feedback form';
-  f.height = 520;
+  f.height = 420;
   f.dataset.tallySrc = 'https://tally.so/embed/gb4dVd?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1';
-  var box = document.getElementById('fb-form');
-  box.appendChild(f);
-  box.hidden = false;
-  this.hidden = true;
+  box.insertBefore(f, box.firstChild);
   var s = document.createElement('script');
   s.src = 'https://tally.so/widgets/embed.js';
   s.onload = function () { Tally.loadEmbeds(); };
