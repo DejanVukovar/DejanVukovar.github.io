@@ -151,7 +151,7 @@
   </section>
 
   <footer>
-    <div>© 2026 Dejan Njegić. Built in Ireland.</div>
+    <div>© 2026 Dejan Njegić. Built in Ireland.<span id="visits" hidden style="color:#9aa1b4"></span></div>
     <div style="display:flex;gap:18px;flex-wrap:wrap">
       <a href="terms.html">Terms</a>
       <a href="privacy.html">Privacy</a>
@@ -179,6 +179,17 @@ document.getElementById('fb-open').addEventListener('click', function () {
   s.onerror = function () { f.src = f.dataset.tallySrc; };
   document.body.appendChild(s);
 });
+</script>
+<script>
+fetch('https://dejanvukovar.goatcounter.com/counter/TOTAL.json')
+  .then(function (r) { return r.ok ? r.json() : null; })
+  .then(function (d) {
+    if (!d || !d.count) return;
+    var v = document.getElementById('visits');
+    v.textContent = ' · Visits: ' + d.count;
+    v.hidden = false;
+  })
+  .catch(function () {});
 </script>
 <script data-goatcounter="https://dejanvukovar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
